@@ -1,0 +1,7 @@
+dataset,stage,row_count
+divvy,after_null_and_dedupe,144873
+divvy,curated,140208
+crime,raw,19725
+crime,curated,19510
+divvy,raw,144873
+weather,curated,744

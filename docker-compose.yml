@@ -1,0 +1,87 @@
+# ---------------------------------------------------------------------------
+# Infrastructure for the project:
+#   - minio          : S3-compatible blob storage holding raw + curated data
+#   - postgres       : SQL output database that Spark writes results into
+#   - spark-master   : Spark standalone cluster manager (also hosts the driver)
+#   - spark-worker-1 : executor node
+#   - spark-worker-2 : executor node
+# Two separate worker containers make this a genuinely multi-node (fully
+# distributed) Spark standalone cluster rather than local / pseudo-distributed.
+# ---------------------------------------------------------------------------
+services:
+  minio:
+    image: pgsty/minio:latest   # community MinIO build; official minio/minio no longer public
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # web console
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      retries: 20
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bikeshare
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: analyst123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analyst -d bikeshare"]
+      interval: 5s
+      retries: 20
+
+  spark-master:
+    build: ./docker/spark
+    image: dis-spark:3.5.3
+    pull_policy: build
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "8080:8080"   # cluster UI
+      - "4040:4040"   # application UI (while a job runs)
+    volumes:
+      - ./:/app       # project code is visible to the driver
+    env_file: config.env
+    depends_on:
+      minio: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+
+  spark-worker-1:
+    build: ./docker/spark
+    image: dis-spark:3.5.3
+    pull_policy: build
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077"]
+    environment:
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "2g"
+    volumes:
+      - ./:/app
+    depends_on: [spark-master]
+
+  spark-worker-2:
+    build: ./docker/spark
+    image: dis-spark:3.5.3
+    pull_policy: build
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077"]
+    environment:
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "2g"
+    volumes:
+      - ./:/app
+    depends_on: [spark-master]
+
+volumes:
+  minio-data:
+  pg-data:

@@ -1,0 +1,13 @@
+
+=== [17:41:30] 0. Starting infrastructure ===
+ Image minio/minio:latest Pulling 
+ Image postgres:16 Pulling 
+ Image dis-spark:3.5.3 Pulling 
+ Image dis-spark:3.5.3 Pulling 
+ Image dis-spark:3.5.3 Error pull access denied for dis-spark, repository does not exist or may require 'docker login'
+ Image minio/minio:latest Error pull access denied for minio/minio, repository does not exist or may require 'docker login'
+ Image postgres:16 Interrupted 
+ Image dis-spark:3.5.3 Interrupted 
+Error response from daemon: pull access denied for minio/minio, repository does not exist or may require 'docker login'
+Error response from daemon: No such image: postgres:16
+Error response from daemon: No such image: dis-spark:3.5.3

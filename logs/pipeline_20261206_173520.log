@@ -1,0 +1,3 @@
+
+=== [17:35:20] 0. Starting infrastructure ===
+./run_pipeline.sh: line 32: docker: command not found

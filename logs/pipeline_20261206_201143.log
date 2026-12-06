@@ -1,0 +1,287 @@
+
+=== [20:11:43] 0. Starting infrastructure ===
+ Image dis-spark:3.5.3 Building 
+ Image dis-spark:3.5.3 Building 
+ Image dis-spark:3.5.3 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.59kB done
+#1 DONE 0.0s
+
+#2 [spark-master internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.09kB done
+#2 DONE 0.0s
+
+#3 [spark-worker-2 internal] load metadata for docker.io/library/spark:3.5.3-scala2.12-java17-python3-ubuntu
+#3 DONE 2.1s
+
+#4 [spark-master internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [spark-worker-2 1/3] FROM docker.io/library/spark:3.5.3-scala2.12-java17-python3-ubuntu@sha256:3d6e110ff627cd7bbf4dd10051acb3c7de6695b55cf174d20dc4b445f7f83bcd
+#5 resolve docker.io/library/spark:3.5.3-scala2.12-java17-python3-ubuntu@sha256:3d6e110ff627cd7bbf4dd10051acb3c7de6695b55cf174d20dc4b445f7f83bcd done
+#5 DONE 0.0s
+
+#6 [spark-master 2/3] RUN apt-get update  && apt-get install -y --no-install-recommends curl python3-pip  && pip3 install --no-cache-dir numpy==1.26.4  && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [spark-master 3/3] RUN cd /opt/spark/jars  && curl -fsSLO https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar  && curl -fsSLO https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar  && curl -fsSLO https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar
+#7 CACHED
+
+#8 [spark-worker-2] exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:82667b1ff6d187cd0174bd1fe9e0209ea6ce11b23a047c8ceeaaaa37e91d06c5 done
+#8 exporting config sha256:f59adb68a60ff8e9f5112b6ad2303a89623e9d1dded95dab82f4fe6e4e3523cb done
+#8 exporting attestation manifest sha256:e461389deeeec5c177a0ccb90b96b1353cbd20000346c0b51dee6f09c97ae2e4 0.0s done
+#8 exporting manifest list sha256:2058ddf690545ffbea10c172478ab22bfc640daaa4603808c7d8b6a79702201a done
+#8 naming to docker.io/library/dis-spark:3.5.3 done
+#8 unpacking to docker.io/library/dis-spark:3.5.3 done
+#8 DONE 0.0s
+
+#9 [spark-worker-1] exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:0836a86b04a0f2ed1ca2187ca2e6f5f685ad1fc1c03fe9c777d61893b47b16f6 done
+#9 exporting config sha256:b48cd682cf5f8c8ac897b4d227ea77bf078082375a55caa914a4f92e8314560a done
+#9 exporting attestation manifest sha256:d859407461e52634a8f0a8fc05f32281fd9650b5d237e691ec0ef4065fe87c41 0.0s done
+#9 exporting manifest list sha256:02337241fd7e4b833a270f21c2837ce924d78d9a6a569bb9bf92e13542b21222 done
+#9 naming to docker.io/library/dis-spark:3.5.3 done
+#9 unpacking to docker.io/library/dis-spark:3.5.3 done
+#9 DONE 0.1s
+
+#10 [spark-master] exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:ffc21d736fddf09ed6986ffe2c18e8e40924893f178d10d886eb590a8817b670 done
+#10 exporting config sha256:cd5b89138fe5a27c727b83f9b56a4f9a782509abeeedba37c398eae946c16c7f done
+#10 exporting attestation manifest sha256:62b6253c3d3a2ba485cfe6b07af20f786519d677c71dd825c2169de44c5e23a0 0.0s done
+#10 exporting manifest list sha256:ebd90a962891e02b5b153d7c3c6a4ef2ffd9bda85b778a750824c37958efa91f done
+#10 naming to docker.io/library/dis-spark:3.5.3 done
+#10 unpacking to docker.io/library/dis-spark:3.5.3 done
+#10 DONE 0.1s
+
+#11 [spark-worker-2] resolving provenance for metadata file
+#11 DONE 0.0s
+
+#12 [spark-worker-1] resolving provenance for metadata file
+#12 DONE 0.0s
+
+#13 [spark-master] resolving provenance for metadata file
+#13 DONE 0.0s
+ Image dis-spark:3.5.3 Built 
+ Image dis-spark:3.5.3 Built 
+ Image dis-spark:3.5.3 Built 
+ Container dis-project-minio-1 Running 
+ Container dis-project-postgres-1 Running 
+ Container dis-project-spark-master-1 Recreate 
+ Container dis-project-spark-master-1 Recreated 
+ Container dis-project-spark-worker-1-1 Recreate 
+ Container dis-project-spark-worker-2-1 Recreate 
+ Container dis-project-spark-worker-1-1 Recreated 
+ Container dis-project-spark-worker-2-1 Recreated 
+ Container dis-project-postgres-1 Waiting 
+ Container dis-project-minio-1 Waiting 
+ Container dis-project-minio-1 Healthy 
+ Container dis-project-postgres-1 Healthy 
+ Container dis-project-spark-master-1 Starting 
+ Container dis-project-spark-master-1 Started 
+ Container dis-project-spark-worker-2-1 Starting 
+ Container dis-project-spark-worker-1-1 Starting 
+ Container dis-project-spark-worker-2-1 Started 
+ Container dis-project-spark-worker-1-1 Started 
+Waiting for MinIO and Postgres to report healthy...
+Infrastructure ready. Spark UI: http://localhost:8080  MinIO console: http://localhost:9001
+
+=== [20:11:48] 1a. Ingest Divvy trips -> blob ===
+/Users/prottoy/StudioProjects/dis-project/.venv/lib/python3.9/site-packages/boto3/compat.py:89: PythonDeprecationWarning: Boto3 will no longer support Python 3.9 starting April 29, 2026. To continue receiving service updates, bug fixes, and security updates please upgrade to Python 3.10 or later. More information can be found here: https://aws.amazon.com/blogs/developer/python-support-policy-updates-for-aws-sdks-and-tools/
+  warnings.warn(warning, PythonDeprecationWarning)
+[divvy] raw/divvy/202401-divvy-tripdata.csv already in blob storage, skipping
+
+=== [20:11:49] 1b. Ingest Open-Meteo weather (API) -> blob ===
+/Users/prottoy/StudioProjects/dis-project/.venv/lib/python3.9/site-packages/boto3/compat.py:89: PythonDeprecationWarning: Boto3 will no longer support Python 3.9 starting April 29, 2026. To continue receiving service updates, bug fixes, and security updates please upgrade to Python 3.10 or later. More information can be found here: https://aws.amazon.com/blogs/developer/python-support-policy-updates-for-aws-sdks-and-tools/
+  warnings.warn(warning, PythonDeprecationWarning)
+[weather] received 744 hourly observations
+[blob] uploaded 46,410 bytes -> s3://divvy-lake/raw/weather/open_meteo_2024-01-01_2024-01-31.json
+
+=== [20:11:50] 1c. Ingest Chicago crimes (API) -> blob ===
+/Users/prottoy/StudioProjects/dis-project/.venv/lib/python3.9/site-packages/boto3/compat.py:89: PythonDeprecationWarning: Boto3 will no longer support Python 3.9 starting April 29, 2026. To continue receiving service updates, bug fixes, and security updates please upgrade to Python 3.10 or later. More information can be found here: https://aws.amazon.com/blogs/developer/python-support-policy-updates-for-aws-sdks-and-tools/
+  warnings.warn(warning, PythonDeprecationWarning)
+[blob] uploaded 5,492,287 bytes -> s3://divvy-lake/raw/crime/page_0000.json
+[crime] stored 19,725 crime records in 1 pages
+
+=== [20:11:54] 2a. Spark: clean and stage (raw -> curated) ===
+26/12/06 14:11:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 14:11:56 INFO SparkContext: Running Spark version 3.5.3
+26/12/06 14:11:56 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/06 14:11:56 INFO SparkContext: Java version 17.0.13
+26/12/06 14:11:56 INFO ResourceUtils: ==============================================================
+26/12/06 14:11:56 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/06 14:11:56 INFO ResourceUtils: ==============================================================
+26/12/06 14:11:56 INFO SparkContext: Submitted application: 01_clean_and_stage
+26/12/06 14:11:56 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/06 14:11:56 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/06 14:11:56 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/06 14:11:56 INFO SecurityManager: Changing view acls to: spark
+26/12/06 14:11:56 INFO SecurityManager: Changing modify acls to: spark
+26/12/06 14:11:56 INFO SecurityManager: Changing view acls groups to: 
+26/12/06 14:11:56 INFO SecurityManager: Changing modify acls groups to: 
+26/12/06 14:11:56 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/06 14:11:56 INFO Utils: Successfully started service 'sparkDriver' on port 41481.
+26/12/06 14:11:56 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 14:11:56 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 14:11:56 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/06 14:11:56 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/06 14:11:56 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 14:11:56 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-5ed0ec30-a717-4911-b083-e9dcbc636020
+26/12/06 14:11:56 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/12/06 14:11:56 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 14:11:56 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/06 14:11:56 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/06 14:11:56 INFO SparkContext: Added file file:///app/spark/common.py at spark://b6ea53ceff9d:41481/files/common.py with timestamp 1796566316390
+26/12/06 14:11:56 INFO Utils: Copying /app/spark/common.py to /tmp/spark-e3f1c972-7e5b-4f04-84dd-899dc5379443/userFiles-79b4b55c-f481-47aa-a1c1-ca380772de84/common.py
+26/12/06 14:11:56 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/06 14:11:56 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 11 ms (0 ms spent in bootstraps)
+26/12/06 14:11:56 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261206141156-0000
+26/12/06 14:11:56 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46511.
+26/12/06 14:11:56 INFO NettyBlockTransferService: Server created on b6ea53ceff9d:46511
+26/12/06 14:11:56 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/06 14:11:56 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, b6ea53ceff9d, 46511, None)
+26/12/06 14:11:56 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261206141156-0000/0 on worker-20261206141149-172.18.0.5-45487 (172.18.0.5:45487) with 2 core(s)
+26/12/06 14:11:56 INFO BlockManagerMasterEndpoint: Registering block manager b6ea53ceff9d:46511 with 1048.8 MiB RAM, BlockManagerId(driver, b6ea53ceff9d, 46511, None)
+26/12/06 14:11:56 INFO StandaloneSchedulerBackend: Granted executor ID app-20261206141156-0000/0 on hostPort 172.18.0.5:45487 with 2 core(s), 1500.0 MiB RAM
+26/12/06 14:11:56 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261206141156-0000/1 on worker-20261206141149-172.18.0.6-38403 (172.18.0.6:38403) with 2 core(s)
+26/12/06 14:11:56 INFO StandaloneSchedulerBackend: Granted executor ID app-20261206141156-0000/1 on hostPort 172.18.0.6:38403 with 2 core(s), 1500.0 MiB RAM
+26/12/06 14:11:56 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, b6ea53ceff9d, 46511, None)
+26/12/06 14:11:56 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, b6ea53ceff9d, 46511, None)
+26/12/06 14:11:56 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261206141156-0000/0 is now RUNNING
+26/12/06 14:11:56 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261206141156-0000/1 is now RUNNING
+26/12/06 14:11:56 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/06 14:11:57 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[trips] raw=144,873 curated=140,208
++-------+---------------------+---------+
+|dataset|stage                |row_count|
++-------+---------------------+---------+
+|divvy  |raw                  |144873   |
+|divvy  |after_null_and_dedupe|144873   |
+|divvy  |curated              |140208   |
+|weather|curated              |744      |
+|crime  |raw                  |19725    |
+|crime  |curated              |19510    |
++-------+---------------------+---------+
+
+[sink] wrote data_quality -> PostgreSQL
+
+=== [20:12:12] 2b. Spark: Analysis 1 - weather vs ridership ===
+26/12/06 14:12:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 14:12:14 INFO SparkContext: Running Spark version 3.5.3
+26/12/06 14:12:14 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/06 14:12:14 INFO SparkContext: Java version 17.0.13
+26/12/06 14:12:14 INFO ResourceUtils: ==============================================================
+26/12/06 14:12:14 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/06 14:12:14 INFO ResourceUtils: ==============================================================
+26/12/06 14:12:14 INFO SparkContext: Submitted application: 02_weather_ridership
+26/12/06 14:12:14 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/06 14:12:14 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/06 14:12:14 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/06 14:12:14 INFO SecurityManager: Changing view acls to: spark
+26/12/06 14:12:14 INFO SecurityManager: Changing modify acls to: spark
+26/12/06 14:12:14 INFO SecurityManager: Changing view acls groups to: 
+26/12/06 14:12:14 INFO SecurityManager: Changing modify acls groups to: 
+26/12/06 14:12:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/06 14:12:14 INFO Utils: Successfully started service 'sparkDriver' on port 35801.
+26/12/06 14:12:14 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 14:12:14 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 14:12:14 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/06 14:12:14 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/06 14:12:14 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 14:12:14 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-cef6e102-6f49-4003-a5dd-d9bc84ba512a
+26/12/06 14:12:14 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/12/06 14:12:14 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 14:12:14 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/06 14:12:14 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/06 14:12:14 INFO SparkContext: Added file file:///app/spark/common.py at spark://b6ea53ceff9d:35801/files/common.py with timestamp 1796566334263
+26/12/06 14:12:14 INFO Utils: Copying /app/spark/common.py to /tmp/spark-07bd2e09-ad01-47fc-92c3-0858c7e3b378/userFiles-319d8d2e-7c31-431c-91f5-ce32eaf0818e/common.py
+26/12/06 14:12:14 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/06 14:12:14 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 12 ms (0 ms spent in bootstraps)
+26/12/06 14:12:14 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261206141214-0001
+26/12/06 14:12:14 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261206141214-0001/0 on worker-20261206141149-172.18.0.5-45487 (172.18.0.5:45487) with 2 core(s)
+26/12/06 14:12:14 INFO StandaloneSchedulerBackend: Granted executor ID app-20261206141214-0001/0 on hostPort 172.18.0.5:45487 with 2 core(s), 1500.0 MiB RAM
+26/12/06 14:12:14 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261206141214-0001/1 on worker-20261206141149-172.18.0.6-38403 (172.18.0.6:38403) with 2 core(s)
+26/12/06 14:12:14 INFO StandaloneSchedulerBackend: Granted executor ID app-20261206141214-0001/1 on hostPort 172.18.0.6:38403 with 2 core(s), 1500.0 MiB RAM
+26/12/06 14:12:14 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36999.
+26/12/06 14:12:14 INFO NettyBlockTransferService: Server created on b6ea53ceff9d:36999
+26/12/06 14:12:14 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/06 14:12:14 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, b6ea53ceff9d, 36999, None)
+26/12/06 14:12:14 INFO BlockManagerMasterEndpoint: Registering block manager b6ea53ceff9d:36999 with 1048.8 MiB RAM, BlockManagerId(driver, b6ea53ceff9d, 36999, None)
+26/12/06 14:12:14 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, b6ea53ceff9d, 36999, None)
+26/12/06 14:12:14 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, b6ea53ceff9d, 36999, None)
+26/12/06 14:12:14 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261206141214-0001/1 is now RUNNING
+26/12/06 14:12:14 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261206141214-0001/0 is now RUNNING
+26/12/06 14:12:14 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/06 14:12:15 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/06 14:12:18 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+Traceback (most recent call last):
+  File "/app/spark/02_weather_ridership.py", line 46, in <module>
+    write_table(hourly, "hourly_demand")
+  File "/app/spark/common.py", line 89, in write_table
+    .save())
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1461, in save
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling o128.save.
+: org.postgresql.util.PSQLException: ERROR: cannot drop table hourly_demand because other objects depend on it
+  Detail: view v_daily_demand depends on table hourly_demand
+  Hint: Use DROP ... CASCADE to drop the dependent objects too.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2733)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2420)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:517)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:434)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:341)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:317)
+	at org.postgresql.jdbc.PgStatement.executeUpdate(PgStatement.java:290)
+	at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.executeStatement(JdbcUtils.scala:1096)
+	at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.dropTable(JdbcUtils.scala:81)
+	at org.apache.spark.sql.execution.datasources.jdbc.JdbcRelationProvider.createRelation(JdbcRelationProvider.scala:63)
+	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
+	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
+	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142)
+	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869)
+	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391)
+	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:364)
+	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:251)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+

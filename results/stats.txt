@@ -1,0 +1,85 @@
+======================================================================
+DATA QUALITY
+dataset                 stage  row_count
+  divvy after_null_and_dedupe     144873
+  divvy               curated     140208
+  crime                   raw      19725
+  crime               curated      19510
+  divvy                   raw     144873
+weather               curated        744
+
+======================================================================
+ANALYSIS 1 - Weather sensitivity of demand (OLS on log hourly rides, HAC SEs)
+
+rides_member: R2=0.873, n=744
+  temp_c           b=+0.0572  (+5.89% per unit)  p=7.45e-07
+  I(temp_c ** 2)   b=-0.0012  (-0.12% per unit)  p=0.0172
+  precip_mm        b=-0.5222  (-40.68% per unit)  p=1.56e-11
+  snow_cm          b=+0.1979  (+21.89% per unit)  p=0.131
+  wind_kmh         b=-0.0068  (-0.67% per unit)  p=0.239
+  humidity         b=-0.0037  (-0.37% per unit)  p=0.274
+
+rides_casual: R2=0.808, n=744
+  temp_c           b=+0.0878  (+9.18% per unit)  p=1.49e-08
+  I(temp_c ** 2)   b=-0.0006  (-0.06% per unit)  p=0.388
+  precip_mm        b=-0.5772  (-43.85% per unit)  p=1.01e-07
+  snow_cm          b=+0.0921  (+9.65% per unit)  p=0.518
+  wind_kmh         b=-0.0109  (-1.08% per unit)  p=0.0977
+  humidity         b=-0.0071  (-0.71% per unit)  p=0.1
+
+Weekday commute-peak hours, wet vs dry (Mann-Whitney U):
+  rides_member: median wet=263 dry=485 change=-45.8%  U=624 p=0.000111
+  rides_casual: median wet=33 dry=64 change=-48.4%  U=628 p=0.000124
+
+======================================================================
+ANALYSIS 2 - Crime vs ridership across 164 grid cells
+  Spearman(violent crimes, trips        ) rho=+0.324 p=2.26e-05
+  Spearman(violent crimes, night_share  ) rho=-0.066 p=0.401
+  Spearman(violent crimes, casual_share ) rho=-0.172 p=0.0274
+  Spearman(violent crimes, ebike_share  ) rho=-0.101 p=0.197
+
+OLS night_share ~ log(violent+1) + log(trips) + casual_share (HC3 SEs)
+================================================================================
+                   coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------
+Intercept        0.2016      0.052      3.895      0.000       0.100       0.303
+log_violent      0.0031      0.005      0.642      0.521      -0.006       0.013
+log_trips       -0.0141      0.006     -2.245      0.025      -0.026      -0.002
+casual_share     0.1021      0.157      0.649      0.516      -0.206       0.410
+================================================================================
+
+Kruskal-Wallis night_share across violent-crime quintiles: H=5.96 p=0.203
+
+Quintile summary:
+ violent_quintile  cells  min_violent  max_violent  trips  avg_trips_per_cell  night_share  casual_share  ebike_share  avg_duration_min
+                1     33            0            1  18542               562.0       0.1366        0.1903       0.4316             11.53
+                2     33            1            3  16233               492.0       0.1356        0.1501       0.4521             11.72
+                3     33            3            4  25507               773.0       0.1072        0.1454       0.4381             11.12
+                4     33            4            8  21053               638.0       0.1415        0.1581       0.4847             12.08
+                5     32            8           39  36091              1128.0       0.1133        0.1432       0.4138             12.32
+
+======================================================================
+ANALYSIS 3 - Hourly demand prediction (hold-out = last 25% of period)
+            model  train_hours  test_hours       rmse       mae       r2
+linear_regression          558         186 106.466636 79.252395 0.715210
+    gbt_regressor          558         186 110.459675 73.236091 0.693447
+
+GBT feature importance:
+     feature  importance
+      temp_c    0.115173
+    humidity    0.098123
+    wind_kmh    0.084132
+   precip_mm    0.069833
+  is_weekend    0.029325
+     snow_cm    0.004383
+   month_num    0.000000
+        hour    0.348686
+feels_like_c    0.138111
+         dow    0.062348
+ cloud_cover    0.049886
+
+MAE of GBT by weather (are wet hours harder to predict?):
+     count  mean
+wet             
+dry    133  62.8
+wet     53  99.4
